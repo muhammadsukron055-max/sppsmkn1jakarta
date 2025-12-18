@@ -2,27 +2,25 @@
 
 namespace Database\Factories;
 
+use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\CashTransaction;
 use App\Models\Student;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\PaymentCategory;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\CashTransaction>
- */
 class CashTransactionFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = CashTransaction::class;
+
     public function definition(): array
     {
         return [
             'student_id' => Student::inRandomOrder()->value('id'),
-            'amount' => round(fake()->numberBetween(100000, 250000), -3),
-            'date_paid' => fake()->dateTimeBetween('-10 years'),
-            'transaction_note' => fake()->optional()->word,
+            'payment_category_id' => PaymentCategory::inRandomOrder()->value('id'), // ✅ BENAR
+            'amount' => fake()->numberBetween(100000, 500000),
+            'date_paid' => fake()->date(),
+            'transaction_note' => fake()->sentence(),
+            'payment_proof' => null, // ✅ optional
             'created_by' => User::inRandomOrder()->value('id'),
         ];
     }
